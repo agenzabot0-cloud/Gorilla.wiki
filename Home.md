@@ -193,4 +193,112 @@ window.addEventListener("resize", () => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 });
 ```
+Go (Golang) is a simple, fast, and typed programming language. It uses packages, explicit types, and garbage collection. Code compiles into a single binary. It supports fast concurrent tasks with goroutines and channels instead of heavy threads.
+
+### Basic Structure
+* **Package declaration**: Every file starts with `package name`. Use `package main` for executable programs.
+* **Imports**: Import code using `import "fmt"` or grouped in parentheses.
+* **Main function**: Execution starts in `func main()`.
+
+### Variables and Constants
+* **Declaration with type**: `var x int = 10`
+* **Type inference**: `var x = 10`
+* **Short declaration**: `x := 10` (inside functions only)
+* **Multiple variables**: `a, b := 1, 2`
+* **Constants**: `const Pi = 3.14`
+
+### Basic Types
+* **Boolean**: `bool` (`true`, `false`)
+* **Integers**: `int`, `int8`, `int16`, `int32`, `int64`, `uint`, etc.
+* **Floats**: `float32`, `float64`
+* **Complex**: `complex64`, `complex128`
+* **Byte/Rune**: `byte` (alias for `uint8`), `rune` (alias for `int32` for Unicode points)
+* **String**: `string` (immutable, backticks \` for raw strings)
+
+### Control Flow
+* **If-else**: 
+  ```go
+  if x > 0 {
+      // code
+  } else {
+      // code
+  }
+  ```
+  *(Can include an init statement: `if v := f(); v < 0 { }`)*
+* **For loop**: Go only has `for`.
+  * Standard: `for i := 0; i < 10; i++ { }`
+  * While style: `for x < 10 { }`
+  * Infinite: `for { }`
+  * Range: `for index, value := range slice { }`
+* **Switch**: No automatic fallthrough.
+  ```go
+  switch os {
+  case "linux":
+      // code
+  default:
+      // code
+  }
+  ```
+
+### Functions
+* **Basic function**: `func add(a int, b int) int { return a + b }`
+* **Shared types**: `func add(a, b int) int { return a + b }`
+* **Multiple returns**: `func swap(x, y string) (string, string) { return y, x }`
+* **Named returns**: `func split(sum int) (x, y int) { x = sum * 4; return }`
+* **Variadic functions**: `func sum(nums ...int) int { }`
+
+### Data Structures
+* **Arrays**: Fixed size. `var a [5]int` or `a := [3]int{1, 2, 3}`
+* **Slices**: Dynamic size, views into arrays. `s := []int{1, 2, 3}` or `make([]int, len, cap)`
+* **Maps**: Key-value pairs. `m := make(map[string]int)` or `m := map[string]int{"k": 1}`
+
+### Pointers and Structs
+* **Pointers**: `var p *int = &x` (reference), `*p = 10` (dereference). No pointer arithmetic.
+* **Structs**: Typed collections of fields.
+  ```go
+  type Person struct {
+      Name string
+      Age  int
+  }
+  ```
+  * Creation: `p := Person{Name: "Alice", Age: 30}`
+
+### Methods and Interfaces
+* **Methods**: Functions with a receiver argument.
+  ```go
+  func (p Person) Greet() { fmt.Println(p.Name) }
+  ```
+* **Interfaces**: Named collection of method signatures.
+  ```go
+  type Greeter interface {
+      Greet()
+  }
+  ```
+  *(Implicit satisfaction: No `implements` keyword needed.)*
+
+### Concurrency
+* **Goroutines**: Lightweight threads. `go doSomething()`
+* **Channels**: Typed conduits for synchronization and data passing.
+  * Creation: `ch := make(chan int)`
+  * Send/Receive: `ch <- 1` and `v := <-ch`
+* **Select**: Wait on multiple channel operations.
+  ```go
+  select {
+  case msg := <-ch1:
+      // code
+  case ch2 <- 2:
+      // code
+  default:
+      // code
+  }
+  ```
+
+### Error Handling
+* Go treats errors as values. No `try/catch`.
+  ```go
+  result, err := doSomething()
+  if err != nil {
+      return err
+  }
+  ```
 
