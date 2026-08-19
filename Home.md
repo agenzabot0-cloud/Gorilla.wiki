@@ -108,3 +108,89 @@ function calculateDamage(baseForce, multiplier) {
 let zomboAttack = calculateDamage(10, 2); 
 console.log(zomboAttack); // Output: 20
 ```
+# 📐 JS Programming Notes: 3D Canvas & Graphical Interfaces
+
+A plain, no-jargon guide to rendering shapes on a screen. Use this reference sheet to understand how JavaScript controls the browser's drawing engine to plot points and draw custom models without external game engines.
+
+---
+
+### 1. The Screen Canvas (Initializing the Viewport)
+To draw visuals, JavaScript needs a canvas element. The **2D Context (`ctx`)** acts as your digital paint brush. It controls pixel data, background screens, and drawing operations.
+
+```javascript
+// 1. Target the canvas element in the webpage layout
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+
+// 2. Set the canvas width and height to match the full browser window
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+// 3. Clear the canvas frame (Run this at the start of every render tick)
+ctx.fillStyle = "#7ec0ee"; // Sky Blue paint color
+ctx.fillRect(0, 0, canvas.width, canvas.height); // Fills screen from coordinate (0,0)
+```
+
+---
+
+### 2. Plotting Solid Polygons (Drawing Triangle Faces)
+To build surfaces for custom `.mbtri` models, guide the virtual pen to specific X and Y canvas coordinates, trace a vector path, and fill the closed loop with color.
+
+```javascript
+/**
+ * Traces three vector points and fills the bounded space
+ */
+function drawModelFace(x1, y1, x2, y2, x3, y3, hexColor) {
+    ctx.fillStyle = hexColor; // Set the surface paint color
+    ctx.beginPath();          // Put the drawing pen down onto the canvas
+    
+    ctx.moveTo(x1, y1);       // Anchor the pen at Vertex Point 1
+    ctx.lineTo(x2, y2);       // Draw a straight line directly to Vertex Point 2
+    ctx.lineTo(x3, y3);       // Draw a straight line directly to Vertex Point 3
+    
+    ctx.closePath();          // Automatically trace a line from Point 3 back to Point 1
+    ctx.fill();               // Apply the solid fill color inside the path boundaries
+}
+
+// Usage Example: Draws a green 3D vector block surface face
+drawModelFace(500, 200, 400, 450, 600, 450, "#228b22");
+```
+
+---
+
+### 3. Outlining Wireframes (Drawing Vector Borders)
+To give voxel blocks or mobs a sharp, clean finish, use outline strokes to map structural wireframes or draw segment borders over your filled polygon coordinates.
+
+```javascript
+/**
+ * Draws a sharp line connection between two coordinate anchors
+ */
+function drawWireframeEdge(startX, startY, endX, endY, borderThickness) {
+    ctx.strokeStyle = "#000000";       // Set line color to solid black
+    ctx.lineWidth = borderThickness;   // Set the stroke border width in pixels
+    ctx.beginPath();
+    
+    ctx.moveTo(startX, startY);         // Anchor line start point
+    ctx.lineTo(endX, endY);             // Target line end point
+    
+    ctx.stroke();                      // Trace the outline on the canvas board
+}
+```
+
+---
+
+### 4. Screen Responsiveness (The Resize Observer)
+When a browser tab gets resized, the canvas resolution will stretch and warp the drawn points. Use an event listener to dynamically snap your layout resolution back to absolute window dimensions.
+
+```javascript
+// Watch for browser window changes and automatically update pixel matrices
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    // Optional: Redraw background color instantly to prevent flash flickering
+    ctx.fillStyle = "#7ec0ee";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+});
+```
+
