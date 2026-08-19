@@ -193,6 +193,9 @@ window.addEventListener("resize", () => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 });
 ```
+
+# Golang
+
 Go (Golang) is a simple, fast, and typed programming language. It uses packages, explicit types, and garbage collection. Code compiles into a single binary. It supports fast concurrent tasks with goroutines and channels instead of heavy threads.
 
 ### Basic Structure
